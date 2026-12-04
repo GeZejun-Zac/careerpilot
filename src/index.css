@@ -1,0 +1,496 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    position: relative; /* framer-motion 以 documentElement 为滚动容器测量，静态定位会触发告警 */
+    -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+    scroll-padding-top: 84px;
+  }
+
+  body {
+    @apply bg-canvas text-ink antialiased;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+    font-synthesis-weight: none;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    @apply bg-brand-100 text-brand-800;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #c8ced8 transparent;
+  }
+}
+
+@layer components {
+  .panel {
+    @apply rounded-panel border border-line bg-surface;
+  }
+
+  .eyebrow {
+    @apply font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-ink-muted;
+  }
+
+  .section-title {
+    @apply text-[15px] font-semibold tracking-[-0.01em] text-ink;
+  }
+
+  .muted {
+    @apply text-sm leading-relaxed text-ink-muted;
+  }
+
+  .field {
+    @apply w-full rounded-control border border-line bg-white px-3 py-2 text-[13px] text-ink outline-none transition placeholder:text-steel-400 hover:border-line-strong focus:border-ice-400 focus:ring-2 focus:ring-ice-300/30;
+  }
+
+  .text-link {
+    @apply font-medium text-brand-600 underline decoration-line underline-offset-4 transition hover:decoration-brand-400;
+  }
+
+  .table-head {
+    @apply bg-canvas/70 font-mono text-[10px] uppercase tracking-[0.08em] text-ink-muted;
+  }
+
+  .landing-container {
+    @apply mx-auto w-full max-w-[1200px] px-5 sm:px-8;
+  }
+
+  /* 工作台背景：浅灰蓝底 + 极淡径向光 + 细网格，卡片保持纯白 */
+  .workspace-bg {
+    background-color: #f6f8fc;
+    background-image:
+      radial-gradient(52% 38% at 84% -4%, rgba(64, 93, 131, 0.1) 0%, rgba(64, 93, 131, 0) 68%),
+      radial-gradient(46% 34% at 0% 46%, rgba(64, 93, 131, 0.055) 0%, rgba(64, 93, 131, 0) 70%),
+      linear-gradient(rgba(38, 59, 89, 0.026) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(38, 59, 89, 0.026) 1px, transparent 1px);
+    background-size: auto, auto, 44px 44px, 44px 44px;
+  }
+
+  /* 首页浅色区块：冷白底 + 局部光晕 + 极淡网格 */
+  .landing-surface {
+    background-color: #f7f8fb;
+    background-image:
+      radial-gradient(56% 42% at 88% 0%, rgba(38, 59, 89, 0.06) 0%, rgba(38, 59, 89, 0) 70%),
+      radial-gradient(42% 32% at 0% 92%, rgba(64, 93, 131, 0.045) 0%, rgba(64, 93, 131, 0) 72%),
+      linear-gradient(rgba(38, 59, 89, 0.024) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(38, 59, 89, 0.024) 1px, transparent 1px);
+    background-size: auto, auto, 56px 56px, 56px 56px;
+  }
+
+  /* 岗位分析页：浅蓝白环境光 + 淡网格，缓慢漂移由纯 transform 完成 */
+  .analysis-ambient {
+    background-color: transparent;
+    background-image:
+      radial-gradient(38% 58% at 16% 6%, rgba(70, 112, 168, 0.14) 0%, rgba(70, 112, 168, 0) 72%),
+      radial-gradient(32% 52% at 88% 0%, rgba(38, 59, 89, 0.08) 0%, rgba(38, 59, 89, 0) 74%),
+      linear-gradient(rgba(38, 59, 89, 0.028) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(38, 59, 89, 0.028) 1px, transparent 1px);
+    background-size: auto, auto, 36px 36px, 36px 36px;
+    mask-image: linear-gradient(to bottom, black 0%, rgba(0, 0, 0, 0.55) 58%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, black 0%, rgba(0, 0, 0, 0.55) 58%, transparent 100%);
+    animation: ambient-drift 26s ease-in-out infinite alternate;
+  }
+
+  /* 记忆树画布：浅蓝成长网络底，点阵 + 细网格保持低对比 */
+  .growth-canvas-bg {
+    background-color: #f4f7fc;
+    background-image:
+      radial-gradient(46% 58% at 82% 10%, rgba(76, 111, 155, 0.13) 0%, rgba(76, 111, 155, 0) 68%),
+      radial-gradient(48% 62% at 6% 90%, rgba(38, 59, 89, 0.075) 0%, rgba(38, 59, 89, 0) 72%),
+      radial-gradient(circle, rgba(38, 59, 89, 0.14) 1px, transparent 1.4px),
+      linear-gradient(rgba(38, 59, 89, 0.026) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(38, 59, 89, 0.026) 1px, transparent 1px);
+    background-size: auto, auto, 26px 26px, 104px 104px, 104px 104px;
+  }
+
+  /* 历史空状态：档案夹展台，蓝色光晕集中在右侧 */
+  .archive-stage {
+    background-color: #eef3fa;
+    background-image:
+      radial-gradient(56% 62% at 78% 16%, rgba(107, 148, 199, 0.26) 0%, rgba(107, 148, 199, 0) 70%),
+      radial-gradient(48% 56% at 8% 94%, rgba(38, 59, 89, 0.1) 0%, rgba(38, 59, 89, 0) 72%),
+      linear-gradient(rgba(38, 59, 89, 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(38, 59, 89, 0.035) 1px, transparent 1px);
+    background-size: auto, auto, 32px 32px, 32px 32px;
+  }
+
+  /* Hero 暗部轻网格，径向淡出，避免顶到人物 */
+  .landing-grid {
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+    background-size: 72px 72px;
+    mask-image: radial-gradient(82% 72% at 50% 28%, black 0%, transparent 78%);
+    -webkit-mask-image: radial-gradient(82% 72% at 50% 28%, black 0%, transparent 78%);
+  }
+
+  .card-hover {
+    transition:
+      transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .card-hover:hover {
+      transform: translateY(-2px);
+      box-shadow:
+        0 2px 6px -3px rgba(14, 19, 32, 0.12),
+        0 18px 40px -30px rgba(14, 19, 32, 0.42);
+    }
+  }
+
+  .tree-node {
+    transition:
+      transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 200ms cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .tree-node:hover {
+      transform: translateY(-1px) scale(1.015);
+      box-shadow: 0 10px 22px -18px rgba(23, 32, 52, 0.45);
+    }
+  }
+
+  .tree-node:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(38, 59, 89, 0.35);
+  }
+
+  .landing-eyebrow {
+    @apply font-mono text-[10px] font-semibold uppercase tracking-[0.2em];
+  }
+
+  .landing-title {
+    @apply text-[32px] font-semibold leading-[1.12] tracking-[-0.035em] text-landing-ink sm:text-[40px] lg:text-[46px];
+  }
+
+  .landing-body {
+    @apply text-[14px] leading-7 text-landing-muted sm:text-[15px];
+  }
+
+  /* 统一按钮：深石板蓝体系，48/40/32px 三档，10px 圆角 */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    font-weight: 500;
+    cursor: pointer;
+    transition:
+      background-color 200ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 200ms cubic-bezier(0.22, 1, 0.36, 1),
+      color 200ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1),
+      filter 200ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .btn .btn-arrow {
+    transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* 主按钮：深石板蓝细腻线性渐变 + 内高光 + 蓝灰多层柔影 */
+  .btn-primary {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    color: #fff;
+    background-color: #263b59;
+    background-image: linear-gradient(135deg, #263b59 0%, #405d83 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.16),
+      inset 0 -1px 0 rgba(9, 15, 28, 0.2),
+      0 1px 2px rgba(10, 18, 32, 0.2),
+      0 4px 12px -6px rgba(38, 59, 89, 0.35),
+      0 14px 30px -16px rgba(38, 59, 89, 0.32);
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    filter: brightness(1.05);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.2),
+      inset 0 -1px 0 rgba(9, 15, 28, 0.18),
+      0 2px 4px rgba(10, 18, 32, 0.18),
+      0 8px 20px -8px rgba(38, 59, 89, 0.4),
+      0 20px 40px -20px rgba(38, 59, 89, 0.34);
+  }
+
+  /* 深色区域的浅色主按钮：灰白浅灰蓝渐变 + 边缘高光 */
+  .btn-soft {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    color: #263b59;
+    background-color: #f0f3f8;
+    background-image: linear-gradient(180deg, #ffffff 0%, #f1f4f9 55%, #e6ebf3 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.95),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.28),
+      inset 0 -1px 0 rgba(38, 59, 89, 0.08),
+      0 1px 2px rgba(8, 14, 26, 0.22),
+      0 8px 22px -10px rgba(8, 14, 26, 0.4),
+      0 18px 40px -22px rgba(8, 14, 26, 0.3);
+  }
+
+  .btn-soft:hover:not(:disabled) {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 1),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.4),
+      inset 0 -1px 0 rgba(38, 59, 89, 0.07),
+      0 2px 4px rgba(8, 14, 26, 0.18),
+      0 12px 28px -10px rgba(8, 14, 26, 0.44),
+      0 24px 48px -24px rgba(8, 14, 26, 0.32);
+  }
+
+  .btn-danger {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.14),
+      0 1px 2px rgba(40, 12, 18, 0.16),
+      0 10px 24px -14px rgba(159, 18, 57, 0.4);
+  }
+
+  /* 悬停时一道柔光从左向右扫过，约 400ms，不循环 */
+  .btn-primary::after,
+  .btn-soft::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    transform: translateX(-130%) skewX(-14deg);
+    transition: transform 400ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .btn-primary::after {
+    background: linear-gradient(
+      105deg,
+      transparent 32%,
+      rgba(255, 255, 255, 0.16) 50%,
+      transparent 68%
+    );
+  }
+
+  .btn-soft::after {
+    background: linear-gradient(
+      105deg,
+      transparent 34%,
+      rgba(255, 255, 255, 0.8) 50%,
+      transparent 66%
+    );
+    opacity: 0.45;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+    }
+
+    .btn:hover .btn-arrow {
+      transform: translateX(3px);
+    }
+
+    .btn-primary:hover:not(:disabled)::after,
+    .btn-soft:hover:not(:disabled)::after {
+      transform: translateX(130%) skewX(-14deg);
+    }
+  }
+
+  /* 放在 hover 之后，确保按住时缩放优先于上移 */
+  .btn:active:not(:disabled) {
+    transform: translateY(0) scale(0.98);
+  }
+}
+
+@keyframes underline-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes ambient-drift {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.88;
+  }
+  to {
+    transform: translate3d(-1.5%, 1.6%, 0) scale(1.035);
+    opacity: 1;
+  }
+}
+
+@keyframes archive-draw {
+  from {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+  to {
+    stroke-dashoffset: 0;
+    opacity: 0.5;
+  }
+}
+
+@keyframes archive-node-in {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.archive-route-line {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: archive-draw 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+}
+
+.archive-node {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: archive-node-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.archive-node-1 {
+  animation-delay: 0.35s;
+}
+
+.archive-node-2 {
+  animation-delay: 0.6s;
+}
+
+.archive-node-3 {
+  animation-delay: 0.85s;
+}
+
+/* 分析页技能树：连线 400ms 描边生长，节点与分支轻微浮现 */
+@keyframes tree-link-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes tree-node-in {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes tree-rail-in {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+.tree-link {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: tree-link-draw 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.tree-node-in {
+  animation: tree-node-in 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.tree-branch-in {
+  animation: tree-node-in 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.tree-rail {
+  transform-origin: top;
+  animation: tree-rail-in 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* 历史空状态档案夹中的报告纸与迷你技能树 */
+@keyframes archive-sheet-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes archive-connector-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.archive-sheet {
+  animation: archive-sheet-in 0.55s ease-out 0.08s both;
+}
+
+.archive-connector {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: archive-connector-draw 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.35s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .analysis-ambient {
+    animation: none;
+  }
+
+  .tree-link,
+  .tree-node-in,
+  .tree-branch-in,
+  .tree-rail,
+  .archive-sheet,
+  .archive-connector {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .btn:hover:not(:disabled),
+  .btn:active:not(:disabled),
+  .btn:hover .btn-arrow {
+    transform: none;
+  }
+
+  .btn-primary::after,
+  .btn-soft::after {
+    display: none;
+  }
+
+  .card-hover:hover,
+  .tree-node:hover {
+    transform: none;
+  }
+}
